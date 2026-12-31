@@ -49,6 +49,8 @@ End-to-end multimodal foundation models moving beyond cascaded `VAD → ASR → 
 | **Wan-Streamer v0.2**: *Higher Resolution, Same Latency* | Alibaba Wan Team (2026.07) | [arXiv](https://arxiv.org/abs/2607.04443) | Introduces **Thinker–Performer** architecture (single-GPU Thinker + multi-GPU context-parallel Performer), scaling resolution to 640×368 @ 25 FPS at the same ~200ms latency. |
 | **Wan-Streamer v0.3**: *Video = World + Event Stream* | Alibaba Wan Team (2026.07) | [arXiv](https://arxiv.org/abs/2607.15038) | Reframes pretraining as persistent *World* + time-varying *Event Stream* for open-vocabulary, full-duplex vision-language-action interaction. |
 | **Duo v1**: *Duo: A Reciprocal World Model for Full-Duplex Interaction* | inclusionAI (2026.11) | [arXiv](https://arxiv.org/abs/2611.15131) · [GitHub](https://github.com/inclusionAI/Duo) | Couples **Intent** (autoregressive reasoning & turn-taking/interruption) and **Realization** (chunk-wise audiovisual generation) on a unified timeline with *Dual Rollout Distillation*; open weights + vLLM-Omni/SGLang-Omni support. |
+| **TaoMate**: *Anchor-Guided Memory Bridging Evolving and Reference States for Real-Time Audio-Video Digital Human Generation* | Alibaba Taobao & Tmall Group (2026.07) | [arXiv](https://arxiv.org/abs/2607.24359) | Introduces an *anchor-guided persistent-memory framework* that preserves an immutable visual anchor while compressing completed audio-video blocks into fixed-capacity dynamic states for real-time long-form digital humans. |
+| **TaoMate-HD**: *Progressive-Resolution Autoregressive Audio-Video Generation* | Alibaba Taobao & Tmall Group (2026.11) | [arXiv](https://arxiv.org/abs/2611.03394) | Coarse-to-fine progressive resolution (480p → 768p) streaming AV generation; solves **unfinished/truncated speech ("话说不完")** and repetition via *stage-local history*, *asymmetric text continuation training*, and *speech-completion training*. |
 
 ---
 
@@ -72,6 +74,7 @@ Decoupling persistent world logic from neural visual rendering to achieve drift-
 | **Extrapolation** | Self Gradient Forcing | Frozen KV cache blocks memory supervision | Bounded two-pass context-gradient reconstruction |
 | **Full-Duplex** | Wan-Streamer | High latency in cascaded avatar pipelines | Unified Transformer + Thinker–Performer |
 | **Reciprocal WM** | Duo v1 | World models lack native cognition/turn-taking | Intent + Realization + Dual Rollout Distillation |
+| **Streaming Avatar** | TaoMate / TaoMate-HD | Unfinished/truncated speech & long-horizon drift | Anchor-guided memory + speech-completion & continuation training |
 | **Code WM** | Code World Model | Long-horizon logic/state drift in pixel WMs | Coding Agent brain + neural video renderer |
 
 ---
